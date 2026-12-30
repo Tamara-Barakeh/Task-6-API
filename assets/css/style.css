@@ -1,0 +1,460 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+header {
+  nav {
+    background: linear-gradient(rgb(239 125 49 / 65%), rgb(0 0 0 / 65%));
+    box-shadow: 0 1px 2px rgb(167, 109, 32);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #d9e1e1;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 3;
+    height: 72px;
+    padding: 0 40px;
+    h1 {
+      font-size: 32px;
+    }
+    a {
+      text-decoration: none;
+      color: #d9e1e1;
+      font-size: 18px;
+      font-weight: bold;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #011028;
+      }
+    }
+    &.navbar {
+      background: transparent;
+      box-shadow: none;
+      z-index: 1000;
+      padding: 0 80px;
+      transition: all 0.3s ease;
+
+      h1 {
+        color: #fff;
+      }
+
+      &.scrolled {
+        background: linear-gradient(rgb(239 125 49 / 65%), rgb(0 0 0 / 65%));
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+
+  .hero {
+    height: 100vh;
+    padding: 72px 80px 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+      linear-gradient(rgb(239 125 49 / 65%), rgb(0 0 0 / 65%)),
+      url(../img/hero.jpeg) center / cover no-repeat;
+    color: #fff;
+    .hero-content {
+      justify-content: center;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      font-style: italic;
+
+      h2 {
+        font-size: 56px;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      p {
+        font-size: 20px;
+        margin-bottom: 30px;
+        color: #eee;
+      }
+
+      .addPost {
+        padding: 18px 24px;
+        border: none;
+        border-radius: 8px;
+        background: #fff;
+        color: #c89271;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+
+        &:hover {
+          background: linear-gradient(rgb(239 125 49 / 65%), rgb(0 0 0 / 65%));
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+/* Home Page Styles */
+
+.ourPosts {
+  padding: 40px 32px;
+  background: #fff1e1;
+  border-radius: 20px;
+  .contentPosts {
+    text-align: center;
+    margin-bottom: 35px;
+
+    h1 {
+      color: #b4876d;
+      font-size: 32px;
+      text-transform: uppercase;
+      text-shadow: 1px 1px 2px black;
+      position: relative;
+      padding-bottom: 10px;
+      font-style: italic;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 180px;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          rgb(239 125 49 / 65%),
+          rgb(0 0 0 / 65%)
+        );
+        border-radius: 10px;
+      }
+    }
+  }
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      width: 400px;
+      margin-bottom: 40px;
+      font-style: italic;
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgb(170 131 107);
+      }
+
+      h2 {
+        font-size: 22px;
+        color: #c89271;
+        padding: 16px 16px 16px;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      .card_content {
+        flex: 1;
+
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 0 18px 20px;
+
+        p {
+          color: #928987;
+          font-size: 16px;
+        }
+        .userName {
+          color: #786961;
+          text-shadow: 1px 1px 2px black;
+        }
+        .likes {
+          color: #dc9d75;
+          font-style: italic;
+          text-shadow: 1px 1px 2px black;
+          margin-top: auto;
+        }
+        .viewDetails {
+          padding: 8px 16px;
+          border: none;
+          border-radius: 8px;
+          background: linear-gradient(rgb(239 125 49 / 65%), rgb(0 0 0 / 65%));
+          color: #fff;
+          font-size: 16px;
+          font-weight: bold;
+          cursor: pointer;
+          text-decoration: none;
+          width: fit-content;
+          align-self: end;
+          margin-top: auto;
+
+          &:hover {
+            background: linear-gradient(
+              rgb(0 0 0 / 65%),
+              rgb(239 125 49 / 65%)
+            );
+          }
+        }
+      }
+    }
+  }
+}
+.managePostContainer {
+  background: #fff1e1;
+  padding-top: 140px;
+  padding-bottom: 40px;
+  height: 94vh;
+  .managePosts {
+    flex-direction: column;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .managePostsContent {
+      h1 {
+        color: #b4876d;
+        font-size: 32px;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+        text-shadow: 1px 1px 2px black;
+      }
+    }
+    .managePostForm {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 50%;
+      padding: 16px;
+      /* border: 2px solid brown; */
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 8px 16px 8px 16px;
+        border: 1px solid #d89b73;
+        border-radius: 8px;
+        outline: none;
+        font-size: 16px;
+
+        &:focus {
+          border-color: #d89b73;
+          box-shadow: 0 0 8px rgba(200, 168, 50, 0.25);
+        }
+      }
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      label {
+        color: #786961;
+        text-shadow: 1px 1px 2px black;
+      }
+      .managePost {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(rgb(239 125 49 / 65%), rgb(0 0 0 / 65%));
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        width: fit-content;
+        margin-top: auto;
+        align-self: center;
+
+        &:hover {
+          background: linear-gradient(rgb(0 0 0 / 65%), rgb(239 125 49 / 65%));
+        }
+      }
+    }
+  }
+}
+
+.viewPostContainer {
+  background: #fff1e1;
+
+  min-height: 94vh;
+  padding: 100px 72px;
+  .contentPosts {
+    h2 {
+      color: #987a66;
+      font-size: 32px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      text-shadow: 1px 1px 2px black;
+    }
+    .viewPostContent {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px;
+
+      p {
+        color: #928987;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .userName,
+      .tags {
+        color: #786961;
+        text-shadow: 1px 1px 2px black;
+        font-weight: bold;
+      }
+
+      .postLikesManage {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-left: 8px;
+        .postLikes {
+          display: flex;
+          align-items: center;
+          gap: 32px;
+          justify-content: flex-start;
+          margin-left: 8px;
+        }
+        .managePost {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          justify-content: flex-end;
+          margin-left: auto;
+          .deletebtn,
+          .editbtn {
+            border: none;
+            cursor: pointer;
+            color: #c89271;
+            font-size: 18px;
+            &:hover {
+              color: rgb(0 0 0 / 65%);
+            }
+          }
+        }
+      }
+
+      h2 {
+        color: #b4876d;
+        font-size: 24px;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        text-shadow: 1px 1px 2px black;
+        margin-top: 16px;
+      }
+
+      .comments {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 20px;
+        .commentCard {
+          background: #fff;
+          border-radius: 14px;
+          padding: 20px;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+          transition: 0.3s;
+          &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(170, 131, 107, 0.3);
+          }
+          .commentHeader {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+
+            .commentUser {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            }
+
+            .commentUser i {
+              width: 45px;
+              height: 45px;
+              border-radius: 50%;
+              background: linear-gradient(
+                rgb(239 125 49 / 65%),
+                rgb(0 0 0 / 65%)
+              );
+              color: white;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              font-size: 18px;
+            }
+
+            .commentUser h3 {
+              color: #8b5e34;
+              margin-bottom: 4px;
+              font-size: 18px;
+            }
+
+            .commentUser span {
+              color: #888;
+              font-size: 14px;
+            }
+
+            .commentLikes {
+              color: #c89271;
+              font-weight: bold;
+            }
+          }
+          .commentBody {
+            color: #666;
+            line-height: 1.7;
+          }
+        }
+      }
+    }
+  }
+}
+
+/*  */
+/* //footer */
+footer {
+  background: linear-gradient(rgb(239 125 49 / 65%), rgb(0 0 0 / 65%));
+  text-align: center;
+  color: #ffff;
+  font-weight: 800;
+  .Copyright_footer {
+    padding: 20px;
+  }
+}
+@media (max-width: 992px) {
+  header {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+      height: auto;
+      padding: 120px 30px 50px;
+      .hero-content {
+        padding-top: 20px;
+      }
+      .hero-image img {
+        width: 300px;
+      }
+    }
+  }
+  .managePostContainer {
+    .managePosts {
+      .managePostForm {
+        width: 75%;
+      }
+    }
+  }
+}
